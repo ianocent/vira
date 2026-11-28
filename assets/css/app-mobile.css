@@ -207,3 +207,23 @@
     }
     .v-appbar a i.bx { transition: none; }
 }
+
+
+/* ==========================================================================
+   APP POLISH — motion + app feel (public_html)
+   ========================================================================== */
+@media (max-width: 768px) {
+    html { scroll-behavior: smooth; }
+    body { -webkit-overflow-scrolling: touch; }
+    .v-appbar a {
+        transition: color .22s ease, background .22s ease, transform .22s cubic-bezier(.2,.8,.2,1);
+    }
+    .v-appbar a:active { transform: scale(.9); }
+    .v-appbar a.v-on { transform: translateY(-1px); }
+    .promo__card { transition: transform .22s ease, box-shadow .22s ease; }
+    .promo__card:active { transform: scale(.985); }
+    section { content-visibility: auto; contain-intrinsic-size: 1px 560px; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .v-appbar a, .promo__card { transition: none !important; transform: none !important; }
+}

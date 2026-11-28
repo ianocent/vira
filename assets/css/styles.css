@@ -15,23 +15,23 @@
    ========================================================================== */
 
 :root {
-    --v-red: #c74343;
-    --v-red-deep: #a53232;
-    --v-red-ink: #7d2424;
-    --v-red-soft: #fdf2f2;
-    --v-cream: #f5c518;
-    --v-cream-ink: #3a2c00;
+    --v-red: #dc2626;
+    --v-red-deep: #b91c1c;
+    --v-red-ink: #7f1d1d;
+    --v-red-soft: #fef2f2;
+    --v-cream: #fbbf24;
+    --v-cream-ink: #422006;
 
-    --v-bg: #fffdfb;
+    --v-bg: #fffaf8;
     --v-card: #ffffff;
-    --v-ink: #1a1a1a;
-    --v-body: #45403c;
-    --v-mute: #6b6460;
-    --v-line: #e8e2dc;
-    --v-line-2: #f2ede7;
+    --v-ink: #111827;
+    --v-body: #374151;
+    --v-mute: #6b7280;
+    --v-line: #e5e7eb;
+    --v-line-2: #f3f4f6;
 
-    --v-wa: #25d366;
-    --v-wa-deep: #128c7e;
+    --v-wa: #16a34a;
+    --v-wa-deep: #15803d;
 
     --v-r-sm: 10px;
     --v-r-md: 16px;
@@ -874,4 +874,57 @@ button, input, select, textarea { font: inherit; color: inherit; }
     .header, .v-appbar, .wa-float, .promo-popup, .promo-trigger { display: none !important; }
     body { background: #fff; color: #000; }
     .home { background: none; color: #000; min-height: 0; }
+}
+
+/* ==========================================================================
+   APP POLISH — MPA view transitions + motion tokens (auto-added)
+   ========================================================================== */
+@view-transition { navigation: auto; }
+::view-transition-old(root) {
+    animation: vt-fade-out 170ms cubic-bezier(.4,0,1,1) both;
+}
+::view-transition-new(root) {
+    animation: vt-fade-in 230ms cubic-bezier(0,0,.2,1) both;
+}
+@keyframes vt-fade-out { to { opacity: 0; transform: translateY(6px) scale(.996); } }
+@keyframes vt-fade-in { from { opacity: 0; transform: translateY(10px) scale(.996); } }
+@media (prefers-reduced-motion: reduce) {
+    @view-transition { navigation: none; }
+    ::view-transition-old(root), ::view-transition-new(root) { animation: none; }
+}
+
+
+/* ==========================================================================
+   DESIGN REFRESH v4 (public_html) — layout + contrast refresh
+   ========================================================================== */
+section:nth-of-type(even) { background: var(--v-red-soft); }
+section { padding-inline: 0; }
+h1, h2, h3 { letter-spacing: -.03em; }
+.promo__card {
+    box-shadow: 0 10px 30px rgba(0,0,0,.08);
+    border: 1px solid rgba(0,0,0,.06);
+    transition: transform .25s ease, box-shadow .25s ease;
+}
+.promo__card:hover { transform: translateY(-4px); box-shadow: 0 16px 40px rgba(0,0,0,.12); }
+.button, .btn-whatsapp, .btn-contact, .vs-btn, .vs-wa {
+    box-shadow: 0 6px 18px rgba(0,0,0,.12);
+}
+
+
+/* ==========================================================================
+   FIXES v5 — spacing & image fit (Vira)
+   ========================================================================== */
+.countdown-chip { margin-bottom: 1.25rem; }
+.promo__filters { margin-top: 1rem; margin-bottom: 2.25rem; gap: .75rem; }
+.card__image img { object-fit: contain; background: var(--v-red-soft); }
+.section__subtitle { margin-bottom: 1.25rem; }
+
+
+/* ==========================================================================
+   IMG FIT v6 (public_html) — no zoomed promo images
+   ========================================================================== */
+.cs-card > img, .cs-mcard > img, .promo__card img, .promo__card .card__image img,
+.kw-model-card img, .sg-model-card img, img[src*="xl" i] {
+    object-fit: contain !important;
+    background: var(--v-red-soft);
 }
